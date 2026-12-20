@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 45
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Nim
         uses: jiro4989/setup-nim-action@v2
@@ -57,7 +57,7 @@ jobs:
 
       - name: Cache nats.c
         id: natsc
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: vendor/natsc-*
           key: natsc-${{ matrix.name }}-${{ steps.os.outputs.version }}-${{ hashFiles('src/natsc/build-natsc.sh') }}
@@ -71,7 +71,7 @@ jobs:
 
       - name: Upload the tests' output
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: results-${{ matrix.name }}
           path: results/
