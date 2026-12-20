@@ -1,0 +1,30 @@
+name: natsc-test
+services:
+  n1:
+    image: nats:2.15.2-alpine
+    container_name: natsc-test-n1
+    command: ["-c", "/etc/nats/nats.conf"]
+    environment: { NODE: n1, ADVERTISE: "127.0.0.1:15222" }
+    ports: ["127.0.0.1:15222:4222", "127.0.0.1:19222:8222"]
+    volumes: ["./nats.conf:/etc/nats/nats.conf:ro", "./pki:/etc/nats/pki:ro", "./pki:/pki:ro", "data1:/data"]
+  n2:
+    image: nats:2.15.2-alpine
+    container_name: natsc-test-n2
+    command: ["-c", "/etc/nats/nats.conf"]
+    environment: { NODE: n2, ADVERTISE: "127.0.0.1:15223" }
+    ports: ["127.0.0.1:15223:4222", "127.0.0.1:19223:8222"]
+    volumes: ["./nats.conf:/etc/nats/nats.conf:ro", "./pki:/etc/nats/pki:ro", "./pki:/pki:ro", "data2:/data"]
+  n3:
+    image: nats:2.15.2-alpine
+    container_name: natsc-test-n3
+    command: ["-c", "/etc/nats/nats.conf"]
+    environment: { NODE: n3, ADVERTISE: "127.0.0.1:15224" }
+    ports: ["127.0.0.1:15224:4222", "127.0.0.1:19224:8222"]
+    volumes: ["./nats.conf:/etc/nats/nats.conf:ro", "./pki:/etc/nats/pki:ro", "./pki:/pki:ro", "data3:/data"]
+  x1:
+    image: nats:2.15.2-alpine
+    container_name: natsc-test-x1
+    command: ["-c", "/etc/nats/nats.conf"]
+    ports: ["127.0.0.1:15225:4222"]
+    volumes: ["./nkey-server.conf:/etc/nats/nats.conf:ro", "./pki:/etc/nats/pki:ro", "./pki:/pki:ro"]
+volumes: { data1: {}, data2: {}, data3: {} }
