@@ -42,12 +42,25 @@ jobs:
         if: runner.os == 'macOS'
         run: brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
 
+      # nats.c is built against the runner's own compiler and OpenSSL, so a
+      # build must not be reused after the runner moves to a new OS version.
+      - name: Read the OS version
+        id: os
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            version=$(. /etc/os-release && echo "$VERSION_ID")
+          else
+            version=$(sw_vers -productVersion | cut -d. -f1)
+          fi
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Cache nats.c
         id: natsc
         uses: actions/cache@v4
         with:
           path: vendor/natsc-*
-          key: natsc-${{ matrix.name }}-${{ env.ImageOS }}-${{ hashFiles('src/natsc/build-natsc.sh') }}
+          key: natsc-${{ matrix.name }}-${{ steps.os.outputs.version }}-${{ hashFiles('src/natsc/build-natsc.sh') }}
 
       - name: Build nats.c
         if: steps.natsc.outputs.cache-hit != 'true'
